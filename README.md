@@ -1,4 +1,4 @@
-# Open Mic
+# OpenMic
 
 Mix your microphone with the audio your Mac is playing, and use both as a single
 input device — for transcription tools, AI assistants, or anything else that
