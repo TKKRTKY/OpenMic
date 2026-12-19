@@ -1245,3 +1245,1042 @@ footer {
   border-color: var(--accent);
   color: #fff;
 }
+
+/* --- 0.5: two-way hero ------------------------------------------------- */
+
+/* The meeting and the AI, with OpenMic between them and the two routes it
+   adds: meeting voices to the AI, the AI's voice to the meeting. The same
+   picture for the Chrome extension and the Mac app, so it shows no product
+   UI; each edition's own UI is further down. Every size is fixed here, so
+   nothing shifts when the page loads, and the arrows say which way each
+   route runs with or without the motion. */
+.duo {
+  --to-ai: #7f8b6b;
+  --to-meeting: #152337;
+  display: grid;
+  grid-template-columns: 1fr 128px 1fr;
+  align-items: center;
+  gap: 0;
+  padding: 28px 24px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: #fbf6f0;
+}
+.duo .party {
+  border: 1px solid #e7e0d6;
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+  color: #152337;
+}
+.duo .party .bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 10px;
+  border-bottom: 1px solid #e7e0d6;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.duo .party .bar i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d9d2c7;
+}
+.duo .party .bar b {
+  margin-left: 4px;
+  font-weight: 600;
+}
+.duo .party .body {
+  height: 112px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.duo .tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+}
+.duo .tiles span {
+  position: relative;
+  border-radius: 6px;
+  background: #eef0f2;
+}
+.duo .tiles span::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: #c9ced6;
+}
+.duo .tiles .talk {
+  box-shadow: inset 0 0 0 1.5px var(--to-ai);
+}
+.duo .tiles .talk::after {
+  background: var(--to-ai);
+}
+.duo .voice {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+}
+.duo .voice i {
+  display: block;
+  width: 5px;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--to-meeting);
+  transform: scaleY(0.5);
+}
+.duo .voice i:nth-child(1),
+.duo .voice i:nth-child(7) {
+  transform: scaleY(0.25);
+}
+.duo .voice i:nth-child(2),
+.duo .voice i:nth-child(6) {
+  transform: scaleY(0.55);
+}
+.duo .voice i:nth-child(3),
+.duo .voice i:nth-child(5) {
+  transform: scaleY(0.8);
+}
+.duo .voice i:nth-child(4) {
+  transform: scaleY(1);
+}
+
+/* The middle column: OpenMic, with a route on each side of it. */
+.duo .hub {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #152337;
+}
+.duo .hub img {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  background: #fff;
+  border: 1px solid #e7e0d6;
+  padding: 4px;
+}
+.duo .lanes {
+  justify-self: stretch;
+  display: grid;
+  gap: 5px;
+  padding: 4px 0;
+  text-align: center;
+}
+.duo .lanes small {
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.duo .lanes.to-ai small {
+  color: #7f8b6b;
+}
+.duo .lanes.to-meeting small {
+  color: #152337;
+}
+.duo .lane {
+  display: block;
+  position: relative;
+  height: 2px;
+  margin: 0 10px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    currentColor 0 7px,
+    transparent 7px 12px
+  );
+  background-size: 12px 2px;
+}
+.duo .lane::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  border: 5px solid transparent;
+}
+.duo .lane.to-ai {
+  color: var(--to-ai);
+}
+.duo .lane.to-ai::after {
+  right: -9px;
+  border-left-color: currentColor;
+}
+.duo .lane.to-meeting {
+  color: var(--to-meeting);
+}
+.duo .lane.to-meeting::after {
+  left: -9px;
+  border-right-color: currentColor;
+}
+/* The two sides of OpenMic, each a column of lanes. */
+.duo .side {
+  display: grid;
+  gap: 18px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .duo .lane.to-ai {
+    animation: om-flow-right 1.1s linear infinite;
+  }
+  .duo .lane.to-meeting {
+    animation: om-flow-left 1.1s linear infinite;
+  }
+  .duo .voice i {
+    animation: om-speak 1.6s ease-in-out infinite;
+  }
+  .duo .voice i:nth-child(2n) {
+    animation-delay: -0.4s;
+  }
+  .duo .voice i:nth-child(3n) {
+    animation-delay: -0.9s;
+  }
+  /* Several people talking, in no set order: each tile lights up on its
+     own cycle, and the cycles never line up, so the turns look random. */
+  .duo .tiles span,
+  .duo .tiles span::after {
+    animation: 6.2s linear infinite both;
+  }
+  .duo .tiles span {
+    animation-name: om-speaker;
+  }
+  .duo .tiles span::after {
+    animation-name: om-speaker-dot;
+  }
+  .duo .tiles span:nth-child(2),
+  .duo .tiles span:nth-child(2)::after {
+    animation-duration: 7.9s;
+    animation-delay: -2.3s;
+  }
+  .duo .tiles span:nth-child(3),
+  .duo .tiles span:nth-child(3)::after {
+    animation-duration: 5.3s;
+    animation-delay: -4.1s;
+  }
+  .duo .tiles span:nth-child(4),
+  .duo .tiles span:nth-child(4)::after {
+    animation-duration: 9.4s;
+    animation-delay: -6.6s;
+  }
+}
+@keyframes om-flow-right {
+  to {
+    background-position: 12px 0;
+  }
+}
+@keyframes om-flow-left {
+  to {
+    background-position: -12px 0;
+  }
+}
+@keyframes om-speak {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+@keyframes om-speaker {
+  0%,
+  14%,
+  44%,
+  100% {
+    box-shadow: inset 0 0 0 0 rgba(127, 139, 107, 0);
+  }
+  18%,
+  23%,
+  33%,
+  40% {
+    box-shadow: inset 0 0 0 2px #7f8b6b;
+  }
+  28% {
+    box-shadow: inset 0 0 0 1px #7f8b6b;
+  }
+}
+@keyframes om-speaker-dot {
+  0%,
+  14%,
+  44%,
+  100% {
+    background: #c9ced6;
+  }
+  18%,
+  40% {
+    background: #7f8b6b;
+  }
+}
+
+/* --- 0.5: Chrome or Mac ------------------------------------------------ */
+
+/* One concept, two editions. The chooser is a pair of tabs; without
+   JavaScript both editions simply show one after the other. */
+.edition-tabs {
+  display: inline-grid;
+  grid-auto-flow: column;
+  gap: 4px;
+  padding: 4px;
+  margin-top: 32px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: #fff;
+}
+.edition-tabs button {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 18px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.edition-tabs button[aria-selected="true"] {
+  background: #152337;
+  color: #fff;
+}
+.edition-tabs button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.edition {
+  margin-top: 44px;
+}
+.edition + .edition {
+  margin-top: 64px;
+}
+.js .edition + .edition {
+  margin-top: 44px;
+}
+.edition[hidden] {
+  display: none;
+}
+/* With the script, nothing shows until it has picked one: no flash of the
+   other edition, and nothing below jumps when it hides. */
+.js .edition {
+  display: none;
+}
+.js .edition.on {
+  display: block;
+}
+
+.edition-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 72px;
+  align-items: start;
+}
+.edition-grid .steps {
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin-top: 8px;
+}
+.edition-grid .step {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  column-gap: 12px;
+  padding: 18px 0;
+}
+.edition-grid .step .num {
+  margin: 0;
+  font-size: 18px;
+}
+.edition-grid .step h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+.edition-grid .step p {
+  grid-column: 2;
+  margin: 0;
+  font-size: 15px;
+}
+.edition-title {
+  font-size: 22px;
+  font-weight: 500;
+  margin: 0 0 6px;
+}
+.edition .actions {
+  margin-top: 28px;
+}
+.edition .spec {
+  margin-top: 28px;
+  grid-template-columns: 1fr;
+}
+.edition .visual {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: #fbf6f0;
+}
+.edition .visual figcaption {
+  font-size: 13px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+/* The Chrome popup, drawn in markup like the Mac panel. */
+.popup {
+  width: 292px;
+  padding: 14px;
+  border: 1px solid #e7e0d6;
+  border-radius: 13px;
+  background: #f3f2ee;
+  color: #152337;
+  font-size: 12.5px;
+}
+.popup .head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.popup .head img {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+}
+.popup .head .ver {
+  margin-left: auto;
+  font-weight: 400;
+  font-size: 11.5px;
+  color: #5c6675;
+}
+.popup .run {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #152337;
+  color: #fff;
+}
+.popup .run .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9fb08a;
+}
+.popup .run .btn {
+  margin-left: auto;
+  padding: 3px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 7px;
+  font-size: 11.5px;
+}
+.popup .label {
+  margin: 14px 0 6px;
+  font-weight: 700;
+  font-size: 12px;
+}
+.popup .tabs {
+  border-radius: 10px;
+  background: #fff;
+  padding: 2px 12px;
+}
+.popup .tabs div {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  column-gap: 8px;
+  padding: 8px 0;
+}
+.popup .tabs div + div {
+  border-top: 1px solid #e7e0d6;
+}
+.popup .tabs .ico {
+  grid-row: span 2;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: #5c6675;
+}
+.popup .tabs b {
+  font-weight: 500;
+}
+.popup .tabs small {
+  color: #5c6675;
+  font-size: 11px;
+}
+.popup .current {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #5c6675;
+}
+.popup .current .badge {
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: #e2e8d8;
+  color: #152337;
+}
+.popup .current .end {
+  margin-left: auto;
+  color: #152337;
+}
+.popup .links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid #e7e0d6;
+  color: #5c6675;
+  font-size: 11.5px;
+}
+
+/* The Mac panel's AI section, as 0.5 draws it. */
+.menu .mic {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  margin-bottom: 4px;
+}
+.menu .mic::after {
+  content: "⌃⌄";
+  margin-left: auto;
+  font-size: 8px;
+  letter-spacing: -1px;
+  color: var(--ink-soft);
+}
+.menu .pair-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+.menu .pair-head .state {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+}
+.menu .pair-head .state::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sage);
+}
+.menu .pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 9px;
+  font-size: 11.5px;
+}
+.menu .pick .role,
+.menu .route .role {
+  width: 74px;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+}
+.menu .pick .app {
+  font-weight: 500;
+}
+.menu .route {
+  display: flex;
+  gap: 8px;
+  margin-top: 2px;
+  font-size: 10.5px;
+}
+.menu .route .role {
+  opacity: 0.75;
+}
+.menu .route .input {
+  font-weight: 600;
+}
+
+@media (max-width: 1000px) {
+  .edition-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+@media (max-width: 560px) {
+  .duo {
+    grid-template-columns: 1fr 64px 1fr;
+    padding: 16px 12px;
+  }
+  .duo .party .body {
+    height: 64px;
+    padding: 7px;
+  }
+  .duo .party .bar {
+    font-size: 10px;
+    padding: 6px 7px;
+  }
+  .duo .hub img {
+    width: 34px;
+    height: 34px;
+  }
+  .duo .hub {
+    font-size: 10.5px;
+  }
+  .duo .lane {
+    margin: 0 6px;
+  }
+  .edition-tabs {
+    display: grid;
+    grid-auto-flow: row;
+    width: 100%;
+    border-radius: 14px;
+  }
+  .edition-tabs button {
+    border-radius: 10px;
+    text-align: left;
+  }
+  .edition .visual {
+    padding: 16px 12px;
+  }
+  .popup,
+  .edition .visual .menu {
+    width: 100%;
+    max-width: 292px;
+  }
+}
+
+/* --- 0.5: How it works ------------------------------------------------ */
+
+/* The hero's picture, larger, and each route says what it carries: the
+   other side's voice, plus yours. */
+.how-duo {
+  margin-top: 44px;
+  grid-template-columns: 1fr 180px 1fr;
+  padding: 40px 32px;
+}
+.how-duo .party .body {
+  height: 150px;
+}
+.how-duo .lanes small {
+  font-size: 13px;
+}
+.how-duo .lanes small.you {
+  font-weight: 500;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+.how-duo .lanes {
+  gap: 2px;
+}
+.how-duo .lanes .lane {
+  margin: 5px 10px;
+}
+@media (max-width: 560px) {
+  .how-duo {
+    grid-template-columns: 1fr 92px 1fr;
+    padding: 20px 10px;
+  }
+  .how-duo .party .body {
+    height: 84px;
+  }
+  .how-duo .lanes small {
+    font-size: 10.5px;
+  }
+  .how-duo .lanes small.you {
+    font-size: 9.5px;
+  }
+  .how-duo .lanes .lane {
+    margin: 5px 6px;
+  }
+}
+
+/* --- 0.5: the pictures as a conversation (assets/duo.js) --------------- */
+
+/* The script picks who speaks; these say how it looks. A meeting tile lights
+   up while its person talks, the AI's wave only ripples while it listens and
+   moves fully when it answers, and the route in use runs at full strength. */
+.duo.live .tiles span,
+.duo.live .tiles span::after {
+  animation: none;
+  transition:
+    box-shadow 0.2s,
+    background 0.2s;
+}
+.duo.live .tiles span {
+  box-shadow: inset 0 0 0 0 rgba(127, 139, 107, 0);
+}
+.duo.live .tiles span::after {
+  background: #c9ced6;
+}
+.duo.live .tiles span.on {
+  box-shadow: inset 0 0 0 2px #7f8b6b;
+}
+.duo.live .tiles span.on::after {
+  background: #7f8b6b;
+}
+.duo.live .voice i {
+  animation-name: om-listen;
+}
+.duo.live[data-phase="ai"] .voice i {
+  animation-name: om-speak;
+  animation-duration: 0.9s;
+}
+.duo.live .lane {
+  opacity: 0.3;
+  transition: opacity 0.3s;
+}
+.duo.live[data-phase="meeting"] .lane.to-ai,
+.duo.live[data-phase="ai"] .lane.to-meeting,
+.duo.live[data-phase="ai-pause"] .lane.to-meeting {
+  opacity: 1;
+}
+@keyframes om-listen {
+  0%,
+  100% {
+    transform: scaleY(0.12);
+  }
+  50% {
+    transform: scaleY(0.28);
+  }
+}
+
+/* --- 0.5: hero ------------------------------------------------------- */
+
+/* What both editions come down to: open OpenMic, pick the meeting, pick the
+   AI. The names change to say any of them will do. As it loads, the two
+   picks fill in and it turns on; the final picture is also what reduced
+   motion shows. Fixed sizes, so nothing shifts. */
+.one-hero {
+  --mt: #152337;
+  --ai: #7f8b6b;
+  margin: 0;
+  padding: 44px 28px 24px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: #fbf6f0;
+  color: #152337;
+}
+.one-card {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 16px;
+  border: 1px solid #e7e0d6;
+  border-radius: 14px;
+  background: #f3f2ee;
+  box-shadow: 0 14px 30px rgba(21, 35, 55, 0.1);
+}
+.one-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 2px 12px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.one-head img {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+}
+.one-on {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: #152337;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+.one-on em {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9fb08a;
+}
+.one-slot {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff;
+}
+.one-slot .role {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.one-slot .pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1.5px solid currentColor;
+  font-size: 15px;
+  font-weight: 600;
+}
+.one-slot.mt .pick {
+  color: var(--mt);
+}
+.one-slot.ai .pick {
+  color: var(--ai);
+}
+.one-slot .pick b {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+.one-slot .names {
+  display: grid;
+  color: #152337;
+}
+.one-slot .names span {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  opacity: 0;
+}
+.one-slot .names span:first-child {
+  opacity: 1;
+}
+.one-lanes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 0 12px;
+}
+.one-lanes .l {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+}
+.one-lanes .l.to-mt {
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+}
+.one-lanes i {
+  position: relative;
+  width: 2px;
+  height: 30px;
+  flex: none;
+  background: repeating-linear-gradient(180deg, currentColor 0 6px, transparent 6px 10px);
+  background-size: 2px 10px;
+}
+.one-lanes i::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  border: 5px solid transparent;
+}
+.one-lanes .to-ai {
+  color: var(--ai);
+}
+.one-lanes .to-ai i::after {
+  bottom: -8px;
+  border-top-color: currentColor;
+}
+.one-lanes .to-mt {
+  color: var(--mt);
+}
+.one-lanes .to-mt i::after {
+  top: -8px;
+  border-bottom-color: currentColor;
+}
+.one-lanes small {
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.one-hero figcaption {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The picks fill in, then it turns on and the voices start to run. */
+  .one-slot .pick {
+    animation: om-pick 0.5s ease-out both;
+  }
+  .one-slot.mt .pick {
+    animation-delay: 0.5s;
+  }
+  .one-slot.ai .pick {
+    animation-delay: 1.1s;
+  }
+  .one-on {
+    animation: om-turn-on 0.4s ease-out 1.7s both;
+  }
+  .one-on em {
+    animation: om-blink 2s ease-in-out 2.1s infinite;
+  }
+  .one-lanes .l {
+    animation: om-fade-in 0.5s ease-out 1.9s both;
+  }
+  .one-lanes .to-ai i {
+    animation: om-down 0.9s linear infinite;
+  }
+  .one-lanes .to-mt i {
+    animation: om-up 0.9s linear infinite;
+  }
+  /* Any meeting, any AI: the names take turns, three seconds each. */
+  .one-slot .names span {
+    animation: 9s linear infinite both;
+  }
+  .one-slot .names.n3 span {
+    animation-name: om-cycle3;
+  }
+  .one-slot .names.n4 span {
+    animation-name: om-cycle4;
+    animation-duration: 12s;
+  }
+  .one-slot .names span:nth-child(1) {
+    animation-delay: -0.4s;
+  }
+  .one-slot .names span:nth-child(2) {
+    animation-delay: 2.6s;
+  }
+  .one-slot .names span:nth-child(3) {
+    animation-delay: 5.6s;
+  }
+  .one-slot .names.n4 span:nth-child(1) {
+    animation-delay: -1.9s;
+  }
+  .one-slot .names.n4 span:nth-child(2) {
+    animation-delay: 1.1s;
+  }
+  .one-slot .names.n4 span:nth-child(3) {
+    animation-delay: 4.1s;
+  }
+  .one-slot .names.n4 span:nth-child(4) {
+    animation-delay: 7.1s;
+  }
+}
+@keyframes om-pick {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes om-turn-on {
+  from {
+    background: #c9ced6;
+  }
+}
+@keyframes om-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes om-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes om-down {
+  to {
+    background-position: 0 10px;
+  }
+}
+@keyframes om-up {
+  to {
+    background-position: 0 -10px;
+  }
+}
+@keyframes om-cycle3 {
+  0% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  4%,
+  30% {
+    opacity: 1;
+    transform: none;
+  }
+  34%,
+  100% {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+@keyframes om-cycle4 {
+  0% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  3%,
+  23% {
+    opacity: 1;
+    transform: none;
+  }
+  26%,
+  100% {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+@media (max-width: 560px) {
+  .one-hero {
+    padding: 24px 14px 16px;
+  }
+}
+
+/* --- 0.5: editions, kept short ----------------------------------------- */
+
+/* Each edition: its name, one line on what it is, one on what it needs, and
+   the button. Steps and requirements wait behind "Steps and requirements". */
+.edition .tagline {
+  margin: 0 0 6px;
+  font-size: 19px;
+  font-weight: 600;
+  color: #152337;
+}
+.edition-title .soon {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #e2e8d8;
+  color: #152337;
+  font-size: 12px;
+  font-weight: 600;
+  vertical-align: 3px;
+}
+details.more {
+  margin-top: 26px;
+  border: 0;
+  padding: 0;
+}
+details.more > summary {
+  font-size: 15px;
+  color: var(--ink-soft);
+  padding: 8px 0;
+}
+details.more .steps {
+  margin-top: 4px;
+}
+details.more .spec {
+  margin-top: 16px;
+}
