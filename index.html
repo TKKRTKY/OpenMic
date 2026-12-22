@@ -17,7 +17,7 @@
     />
     <link href="assets/icon-180.png" rel="icon" />
     <link href="assets/icon-180.png" rel="apple-touch-icon" />
-    <link href="assets/site.css?v=42" rel="stylesheet" />
+    <link href="assets/site.css?v=43" rel="stylesheet" />
     <link href="https://tkkrtky.github.io/OpenMic/" rel="canonical" />
     <link href="https://tkkrtky.github.io/OpenMic/" hreflang="en" rel="alternate" />
     <link href="https://tkkrtky.github.io/OpenMic/ja/" hreflang="ja" rel="alternate" />
@@ -95,7 +95,7 @@
             <p class="lede">Let your AI hear the meeting. Let everyone hear your AI.</p>
             <div class="actions">
               <a class="button" href="https://chromewebstore.google.com/detail/open-mic/phocnjcjlghefhaapmlbiobamilpback">Add to Chrome</a>
-              <a class="button ghost" data-edition-link="mac" href="?for=mac#get">Two-way Mac app (coming soon)</a>
+              <a class="button ghost" data-edition-link="mac" href="?for=mac#get">Get the Mac app</a>
             </div>
             <p class="meta"><span>Free</span><span class="dot">·</span><span>No account</span></p>
           </div>
@@ -237,17 +237,16 @@
           <div aria-labelledby="tab-mac" class="edition" id="mac" role="tabpanel">
             <div class="edition-grid">
               <div>
-                <h3 class="edition-title">Mac app<span class="soon">Two-way: coming soon</span></h3>
+                <h3 class="edition-title">Mac app</h3>
                 <p class="tagline">Across apps, on your Mac.</p>
                 <p class="sub">Pick the meeting app and the AI app; two dedicated microphones connect them both ways. The meeting and the AI run in separate apps.</p>
                 <div class="actions">
-                  <a class="button ghost" href="https://github.com/TKKRTKY/OpenMic/releases">See releases on GitHub</a>
+                  <a class="button" href="https://github.com/TKKRTKY/OpenMic/releases/latest/download/OpenMic.pkg">Download for Mac</a>
                 </div>
-                <p class="meta">Mac app 0.4 is available now as a one-way edition: it brings the meeting's audio to your AI.</p>
                 <details class="more">
                   <summary>Steps and requirements</summary>
                   <div class="steps">
-                    <div class="step"><div class="num">01</div><h3>Choose the two apps</h3><p class="sub">In the menu bar, under <strong>AI in your meeting</strong>, pick the AI app and the meeting app.</p></div>
+                    <div class="step"><div class="num">01</div><h3>Choose the two apps</h3><p class="sub">In the menu bar, under <strong>Assigned apps</strong>, pick the meeting app and the AI app.</p></div>
                     <div class="step"><div class="num">02</div><h3>Turn OpenMic on</h3></div>
                     <div class="step"><div class="num">03</div><h3>Pick the microphones</h3><p class="sub"><strong>OpenMic › AI</strong> in the AI app, <strong>OpenMic › Meeting</strong> in the meeting app.</p></div>
                     </div>
@@ -256,36 +255,27 @@
               </div>
               <figure class="visual" style="margin: 0">
                 <div
-                  aria-label="The Mac app's panel. Under AI in your meeting, ChatGPT is the AI app and zoom.us the meeting app."
+                  aria-label="The Mac app's panel. Under Assigned apps, Zoom is the meeting app and ChatGPT the AI app."
                   class="menu"
                   role="img"
                 >
-                  <div class="head"><span>OpenMic</span><span class="ver">0.5.0 (7)</span></div>
+                  <div class="head"><span>OpenMic</span><span class="ver">0.5.0</span></div>
                   <div class="sep"></div>
-                  <div class="toggle"><span class="dot"></span>Turn Off</div>
+                  <div class="toggle"><span class="dot"></span>On<span class="btn">Turn Off</span></div>
                   <div class="sep"></div>
-                  <div class="mic">🎙 System default</div>
-                  <div class="levels">
-                    <div class="level">
-                      <span class="name">Microphone</span
-                      ><span class="track"><span class="fill" style="width: 50%"></span></span>
-                    </div>
-                    <div class="level">
-                      <span class="name">System audio</span
-                      ><span class="track"><span class="fill sage" style="width: 50%"></span></span>
-                    </div>
-                  </div>
+                  <div class="pair-head"><b>Assigned apps</b><span class="state">Enabled</span></div>
+                  <div class="pick"><span class="role">Meeting</span><span class="app">Zoom</span></div>
+                  <div class="pick"><span class="role">AI</span><span class="app">ChatGPT</span></div>
                   <div class="sep"></div>
-                  <div class="pair-head"><span>⌄ AI in your meeting</span><span class="state">Enabled</span></div>
-                  <div class="pick"><span class="role">AI app</span><span class="app">ChatGPT</span></div>
-                  <div class="route"><span class="role">↳ microphone</span><span class="input">OpenMic › AI</span></div>
-                  <div class="pick"><span class="role">Meeting app</span><span class="app">zoom.us</span></div>
-                  <div class="route"><span class="role">↳ microphone</span><span class="input">OpenMic › Meeting</span></div>
+                  <div class="pair-head"><b>Audio</b></div>
+                  <div class="pick"><span class="role">Mic</span><span class="app">System default</span></div>
                   <div class="sep"></div>
-                  <div class="check"><span class="box">☐</span>Open at Login</div>
-                  <div class="links">
-                    <span>Updates</span><span>Feedback</span><span>Donate</span><span class="end">Quit</span>
-                  </div>
+                  <div class="pair-head"><b>Inputs for your apps</b></div>
+                  <div class="route"><span class="input">OpenMic › AI</span><span>Mic + meeting audio</span></div>
+                  <div class="route"><span class="input">OpenMic › Meeting</span><span>Mic + AI audio</span></div>
+                  <div class="sep"></div>
+                  <div class="links"><span>Updates</span><span>Feedback</span><span>Donate</span></div>
+                  <div class="check"><span class="box">☐</span>Open at Login<span class="end">Quit</span></div>
                 </div>
               </figure>
             </div>
@@ -328,7 +318,7 @@
           </details>
           <details>
             <summary>Can I use it for meeting notes or transcripts?</summary>
-            <p>OpenMic does not transcribe anything itself. It brings the meeting's audio to your AI, so you can use the AI's own transcription or note-taking. On a Mac, pick the “OpenMic” input in the AI app, and it hears your voice and everything playing on your Mac.</p>
+            <p>OpenMic does not transcribe anything itself. It brings the meeting's audio to your AI, so you can use the AI's own transcription or note-taking. On a Mac, pick the “OpenMic” input in the AI app, and it hears both your voice and the meeting.</p>
           </details>
         </div>
       </section>
@@ -338,7 +328,7 @@
           <h2>Invite any AI to your meeting.</h2>
           <div class="actions">
             <a class="button" href="https://chromewebstore.google.com/detail/open-mic/phocnjcjlghefhaapmlbiobamilpback">Add to Chrome</a>
-            <a class="button ghost" data-edition-link="mac" href="?for=mac#get">Two-way Mac app (coming soon)</a>
+            <a class="button ghost" data-edition-link="mac" href="?for=mac#get">Get the Mac app</a>
           </div>
         </div>
       </section>

@@ -11,7 +11,7 @@
     />
     <link href="../assets/icon-180.png" rel="icon" />
     <link href="../assets/icon-180.png" rel="apple-touch-icon" />
-    <link href="../assets/site.css?v=42" rel="stylesheet" />
+    <link href="../assets/site.css?v=43" rel="stylesheet" />
     <link href="https://tkkrtky.github.io/OpenMic/ja/" rel="canonical" />
     <link href="https://tkkrtky.github.io/OpenMic/" hreflang="en" rel="alternate" />
     <link href="https://tkkrtky.github.io/OpenMic/ja/" hreflang="ja" rel="alternate" />
@@ -89,7 +89,7 @@
             <p class="lede">会議の声はAIに。AIの声は会議に。</p>
             <div class="actions">
               <a class="button" href="https://chromewebstore.google.com/detail/open-mic/phocnjcjlghefhaapmlbiobamilpback?hl=ja">Chrome に追加</a>
-              <a class="button ghost" data-edition-link="mac" href="?for=mac#get">Mac 双方向版（近日公開）</a>
+              <a class="button ghost" data-edition-link="mac" href="?for=mac#get">Mac アプリを入手</a>
             </div>
             <p class="meta"><span>無料</span><span class="dot">·</span><span>アカウント不要</span></p>
           </div>
@@ -231,17 +231,16 @@
           <div aria-labelledby="tab-mac" class="edition" id="mac" role="tabpanel">
             <div class="edition-grid">
               <div>
-                <h3 class="edition-title">Mac アプリ<span class="soon">双方向版は近日公開</span></h3>
+                <h3 class="edition-title">Mac アプリ</h3>
                 <p class="tagline">アプリをまたいで、音声をつなぐ。</p>
                 <p class="sub">会議とAI、それぞれのアプリを選び、2つの専用マイクで双方向につなぎます。会議とAIは、別々のアプリで使います。</p>
                 <div class="actions">
-                  <a class="button ghost" href="https://github.com/TKKRTKY/OpenMic/releases">GitHub でリリースを見る</a>
+                  <a class="button" href="https://github.com/TKKRTKY/OpenMic/releases/latest/download/OpenMic.pkg">Mac 版をダウンロード</a>
                 </div>
-                <p class="meta">Mac 版 0.4 は、会議の音声をAIへ届ける一方向版として公開中です。</p>
                 <details class="more">
                   <summary>使い方と動作環境</summary>
                   <div class="steps">
-                    <div class="step"><div class="num">01</div><h3>2つのアプリを選ぶ</h3><p class="sub">メニューバーの <strong>AI in your meeting</strong> で、AIのアプリと会議のアプリを選びます。</p></div>
+                    <div class="step"><div class="num">01</div><h3>2つのアプリを選ぶ</h3><p class="sub">メニューバーの <strong>Assigned apps</strong> で、会議のアプリとAIのアプリを選びます。</p></div>
                     <div class="step"><div class="num">02</div><h3>OpenMic をオンにする</h3></div>
                     <div class="step"><div class="num">03</div><h3>各アプリでマイクを選ぶ</h3><p class="sub">AIのアプリでは <strong>OpenMic › AI</strong>、会議のアプリでは <strong>OpenMic › Meeting</strong>。</p></div>
                     </div>
@@ -250,36 +249,27 @@
               </div>
               <figure class="visual" style="margin: 0">
                 <div
-                  aria-label="Mac アプリのパネル。AI in your meeting で、AIのアプリに ChatGPT、会議のアプリに zoom.us が選ばれている。"
+                  aria-label="Mac アプリのパネル。Assigned apps で、会議のアプリに Zoom、AIのアプリに ChatGPT が選ばれている。"
                   class="menu"
                   role="img"
                 >
-                  <div class="head"><span>OpenMic</span><span class="ver">0.5.0 (7)</span></div>
+                  <div class="head"><span>OpenMic</span><span class="ver">0.5.0</span></div>
                   <div class="sep"></div>
-                  <div class="toggle"><span class="dot"></span>Turn Off</div>
+                  <div class="toggle"><span class="dot"></span>On<span class="btn">Turn Off</span></div>
                   <div class="sep"></div>
-                  <div class="mic">🎙 System default</div>
-                  <div class="levels">
-                    <div class="level">
-                      <span class="name">Microphone</span
-                      ><span class="track"><span class="fill" style="width: 50%"></span></span>
-                    </div>
-                    <div class="level">
-                      <span class="name">System audio</span
-                      ><span class="track"><span class="fill sage" style="width: 50%"></span></span>
-                    </div>
-                  </div>
+                  <div class="pair-head"><b>Assigned apps</b><span class="state">Enabled</span></div>
+                  <div class="pick"><span class="role">Meeting</span><span class="app">Zoom</span></div>
+                  <div class="pick"><span class="role">AI</span><span class="app">ChatGPT</span></div>
                   <div class="sep"></div>
-                  <div class="pair-head"><span>⌄ AI in your meeting</span><span class="state">Enabled</span></div>
-                  <div class="pick"><span class="role">AI app</span><span class="app">ChatGPT</span></div>
-                  <div class="route"><span class="role">↳ microphone</span><span class="input">OpenMic › AI</span></div>
-                  <div class="pick"><span class="role">Meeting app</span><span class="app">zoom.us</span></div>
-                  <div class="route"><span class="role">↳ microphone</span><span class="input">OpenMic › Meeting</span></div>
+                  <div class="pair-head"><b>Audio</b></div>
+                  <div class="pick"><span class="role">Mic</span><span class="app">System default</span></div>
                   <div class="sep"></div>
-                  <div class="check"><span class="box">☐</span>Open at Login</div>
-                  <div class="links">
-                    <span>Updates</span><span>Feedback</span><span>Donate</span><span class="end">Quit</span>
-                  </div>
+                  <div class="pair-head"><b>Inputs for your apps</b></div>
+                  <div class="route"><span class="input">OpenMic › AI</span><span>Mic + meeting audio</span></div>
+                  <div class="route"><span class="input">OpenMic › Meeting</span><span>Mic + AI audio</span></div>
+                  <div class="sep"></div>
+                  <div class="links"><span>Updates</span><span>Feedback</span><span>Donate</span></div>
+                  <div class="check"><span class="box">☐</span>Open at Login<span class="end">Quit</span></div>
                 </div>
               </figure>
             </div>
@@ -322,7 +312,7 @@
           </details>
           <details>
             <summary>議事録や文字起こしにも使えますか？</summary>
-            <p>OpenMic 自身は文字起こしをしません。会議の音声をAIに届けられるので、AIの文字起こしや議事録作成の機能に使えます。Mac 版では、AIのアプリで「OpenMic」入力を選ぶと、あなたの声とMacで流れている音がまとめて届きます。</p>
+            <p>OpenMic 自身は文字起こしをしません。会議の音声をAIに届けられるので、AIの文字起こしや議事録作成の機能に使えます。Mac 版では、AIのアプリで「OpenMic」入力を選ぶと、あなたの声と会議の音声がまとめて届きます。</p>
           </details>
         </div>
       </section>
@@ -332,7 +322,7 @@
           <h2>あらゆるAIを、会議に招待する。</h2>
           <div class="actions">
             <a class="button" href="https://chromewebstore.google.com/detail/open-mic/phocnjcjlghefhaapmlbiobamilpback?hl=ja">Chrome に追加</a>
-            <a class="button ghost" data-edition-link="mac" href="?for=mac#get">Mac 双方向版（近日公開）</a>
+            <a class="button ghost" data-edition-link="mac" href="?for=mac#get">Mac アプリを入手</a>
           </div>
         </div>
       </section>
