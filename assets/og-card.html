@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=1200" />
     <title>OpenMic — social preview</title>
-    <link rel="stylesheet" href="site.css?v=29" />
+    <link rel="stylesheet" href="site.css?v=43" />
     <style>
       /* Render at 1200 × 630; ?lang=ja selects Japanese. */
       html,
@@ -59,6 +59,15 @@
       .og-product {
         margin: 0;
       }
+      .og-product .mock-body {
+        padding: 16px 24px;
+      }
+      .og-product .menu {
+        line-height: 1.4;
+      }
+      .og-product .menu .sep {
+        margin: 7px 0;
+      }
       .og-product figcaption {
         font-size: 12px;
         color: var(--ink-soft);
@@ -73,23 +82,22 @@
         ><img src="icon.png" alt="" width="32" height="32" />OpenMic</a
       >
       <h1 id="og-headline">
-        Let your AI hear<br />the whole<br />conversation.
+        Invite any AI<br />to your meeting.
       </h1>
       <p class="og-lede" id="og-lede">
-        Your voice and your Mac’s audio.<br />One virtual microphone. No manual
-        routing.
+        Let your AI hear the meeting.<br />Let everyone hear your AI.
       </p>
       <a
         class="button"
         id="og-download"
         href="https://github.com/TKKRTKY/OpenMic/releases/latest/download/OpenMic.pkg"
-        >Download for macOS</a
+        >Download for Mac</a
       >
       <p class="meta" id="og-meta">Free / macOS 14.2+ / No account</p>
     </div>
     <figure class="og-product">
       <div
-        aria-label="UI illustration: OpenMic running in the menu bar, showing separate levels for the microphone and the Mac's audio"
+        aria-label="The OpenMic 0.5.0 Mac panel. Under Assigned apps, Zoom is the meeting app and ChatGPT the AI app."
         class="mock"
         role="img"
       >
@@ -100,40 +108,24 @@
         <div class="mock-body">
           <div class="menu">
             <div class="head">
-              <span>OpenMic</span><span class="ver">0.4.0 (5)</span>
+              <span>OpenMic</span><span class="ver">0.5.0</span>
             </div>
             <div class="sep"></div>
-            <div class="toggle"><span class="dot"></span>Turn Off</div>
-            <div class="status">Microphone + system audio</div>
-            <div class="levels">
-              <div class="level">
-                <span class="name">Microphone</span
-                ><span class="track"
-                  ><span class="fill" style="width: 78%"></span
-                ></span>
-              </div>
-              <div class="level">
-                <span class="name">System audio</span
-                ><span class="track"
-                  ><span class="fill sage" style="width: 52%"></span
-                ></span>
-              </div>
-            </div>
+            <div class="toggle"><span class="dot"></span>On<span class="btn">Turn Off</span></div>
             <div class="sep"></div>
-            <div class="field">Microphone source</div>
-            <div class="opt"><span class="tick"></span>System default</div>
-            <div class="opt sel">
-              <span class="tick"></span>MacBook Pro Microphone
-            </div>
-            <div class="check"><span class="box">☑</span>Open at Login</div>
+            <div class="pair-head"><b>Assigned apps</b><span class="state">Enabled</span></div>
+            <div class="pick"><span class="role">Meeting</span><span class="app">Zoom</span></div>
+            <div class="pick"><span class="role">AI</span><span class="app">ChatGPT</span></div>
             <div class="sep"></div>
-            <div class="hint">
-              Select “OpenMic” as the microphone in your AI app
-            </div>
-            <div class="links">
-              <span>Updates</span><span>Feedback</span
-              ><span class="end">Quit</span>
-            </div>
+            <div class="pair-head"><b>Audio</b></div>
+            <div class="pick"><span class="role">Mic</span><span class="app">System default</span></div>
+            <div class="sep"></div>
+            <div class="pair-head"><b>Inputs for your apps</b></div>
+            <div class="route"><span class="input">OpenMic › AI</span><span>Mic + meeting audio</span></div>
+            <div class="route"><span class="input">OpenMic › Meeting</span><span>Mic + AI audio</span></div>
+            <div class="sep"></div>
+            <div class="links"><span>Updates</span><span>Feedback</span><span>Donate</span></div>
+            <div class="check"><span class="box">☐</span>Open at Login<span class="end">Quit</span></div>
           </div>
         </div>
       </div>
@@ -145,11 +137,11 @@
       if (new URLSearchParams(location.search).get("lang") === "ja") {
         document.documentElement.lang = "ja";
         document.getElementById("og-headline").innerHTML =
-          "AIに、会話の<br>ぜんぶを聞かせる。";
+          "あらゆるAIを、<br>会議に招待する。";
         document.getElementById("og-lede").innerHTML =
-          "あなたの声と、Macから聞こえる声を、<br>ひとつの仮想マイクに。";
+          "会議の声はAIに。<br>AIの声は会議に。";
         document.getElementById("og-download").textContent =
-          "macOS版をダウンロード";
+          "Mac 版をダウンロード";
         document.getElementById("og-meta").textContent =
           "無料 / macOS 14.2以降 / アカウント不要";
         document.getElementById("og-caption").textContent =
@@ -158,7 +150,7 @@
           .querySelector(".mock")
           .setAttribute(
             "aria-label",
-            "OpenMicのメニューバー表示の操作イメージ",
+            "OpenMic 0.5.0 の Mac アプリのパネル。Assigned apps で、会議のアプリに Zoom、AIのアプリに ChatGPT が選ばれている。",
           );
       }
     </script>
