@@ -1,14 +1,14 @@
 # OpenMic
 
-Mix your microphone with the audio your Mac is playing, and use both as a single
-input device — for transcription tools, AI assistants, or anything else that
-reads one microphone.
+Invite any AI to your meeting. OpenMic lets your AI hear the meeting, and lets
+everyone in the meeting hear your AI — as a Chrome extension or a Mac app.
 
 **[openmic site](https://tkkrtky.github.io/OpenMic/)** ·
-**[Download](https://github.com/TKKRTKY/OpenMic/releases/latest)** ·
+**[Chrome extension](https://chromewebstore.google.com/detail/open-mic/phocnjcjlghefhaapmlbiobamilpback)** ·
+**[Mac app](https://github.com/TKKRTKY/OpenMic/releases/latest)** ·
 [日本語](https://tkkrtky.github.io/OpenMic/ja/)
 
-macOS 14.2 or later. Signed with a Developer ID and notarized by Apple.
+The Mac app needs macOS 14.2 or later. Signed with a Developer ID and notarized by Apple.
 
 ---
 
